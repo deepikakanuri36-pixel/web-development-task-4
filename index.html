@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deepika Kanuri | Portfolio</title>
+  <style>
+    /* ===== Root Colors & Base ===== */
+    :root {
+      --bg: #f8fbfa;
+      --text: #222;
+      --primary: #0b6b5b;
+      --accent: #00ffc6;
+      --gradient: linear-gradient(135deg, #00bfa5, #00ffc6);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      font-family: "Poppins", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* ===== Header ===== */
+    header {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      background: rgba(11, 107, 91, 0.95);
+      backdrop-filter: blur(10px);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+    .logo { font-size: 1.4rem; font-weight: 600; }
+    nav a {
+      margin-left: 20px;
+      color: white;
+      font-weight: 500;
+      position: relative;
+    }
+    nav a::after {
+      content: "";
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--accent);
+      transition: 0.3s;
+    }
+    nav a:hover::after, nav a.active::after { width: 100%; }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)),
+                  url('https://source.unsplash.com/1600x900/?coding,technology');
+      background-size: cover;
+      background-position: center;
+      padding: 120px 20px 80px;
+    }
+    .hero img {
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      border: 4px solid var(--accent);
+      margin-bottom: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      animation: float 3s ease-in-out infinite;
+      object-fit: cover;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .hero h1 { font-size: 2.4rem; margin: 10px 0; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { max-width: 650px; margin: 10px auto; font-size: 1.1rem; color: #e2e2e2; }
+    .hero-buttons { margin-top: 20px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-weight: 500;
+      margin: 5px;
+      transition: 0.3s;
+    }
+    .btn.primary {
+      background: var(--gradient);
+      color: #fff;
+    }
+    .btn.primary:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 4px 15px rgba(0,255,198,0.3); }
+    .btn.secondary {
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      background: transparent;
+    }
+    .btn.secondary:hover { background: var(--accent); color: #0b6b5b; }
+
+    /* ===== Sections ===== */
+    section { padding: 80px 20px; opacity: 0; transform: translateY(50px); transition: all 0.7s ease; }
+    section.visible { opacity: 1; transform: translateY(0); }
+    h2 { text-align: center; color: var(--primary); margin-bottom: 40px; font-size: 2rem; }
+
+    /* ===== About ===== */
+    .about .container { max-width: 900px; margin: auto; text-align: center; }
+    .about p { margin-bottom: 15px; font-size: 1.05rem; }
+
+    /* ===== Skills ===== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      margin: 30px auto;
+    }
+    .skill-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+    .skill-card:hover {
+      transform: translateY(-5px);
+      background: var(--gradient);
+      color: white;
+    }
+
+    /* ===== Projects ===== */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      max-width: 950px;
+      margin: auto;
+    }
+    .project-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: 0.3s;
+      text-align: center;
+    }
+    .project-card:hover { transform: scale(1.03); }
+    .project-card h3 { color: var(--primary); margin-bottom: 10px; }
+
+    /* ===== Contact ===== */
+    .contact .container { max-width: 600px; margin: auto; }
+    form { margin-top: 20px; display: flex; flex-direction: column; }
+    label { margin-top: 10px; font-weight: 500; text-align: left; }
+    input, textarea {
+      margin-top: 5px;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      outline: none;
+      transition: 0.3s;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 6px rgba(0,255,198,0.3); }
+    button {
+      margin-top: 15px;
+      cursor: pointer;
+      border: none;
+      background: var(--gradient);
+      color: white;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    button:hover { transform: translateY(-2px); }
+
+    /* ===== Footer ===== */
+    footer {
+      background: var(--primary);
+      color: white;
+      text-align: center;
+      padding: 15px 10px;
+      margin-top: 60px;
+    }
+
+    @media (max-width: 700px) {
+      .hero h1 { font-size: 1.9rem; }
+      .hero p { font-size: 1rem; }
+      header { padding: 10px 20px; }
+      nav a { margin-left: 10px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">Deepika Kanuri</div>
+    <nav>
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <img src="PIC.jpg" alt="Deepika Kanuri Photo" />
+    <h1>Hello, I'm <span>Deepika Kanuri</span></h1>
+    <p>A passionate Web Developer skilled in HTML, CSS, and JavaScript — crafting creative and responsive web experiences.</p>
+    <div class="hero-buttons">
+      <a href="#projects" class="btn primary">View My Projects</a>
+      <a href="Durga_Deepika_Kanuri_Research_Resume.pdf" class="btn secondary" download>Download Resume</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="about">
+    <div class="container">
+      <h2>About Me</h2>
+      <p>I’m <strong>Deepika Kanuri</strong>, a third-year Computer Science student at Swarna Bharathi Institute of Science and Technology. I’m passionate about technology, creativity, and designing websites that make an impact.</p>
+      <p>My research interests lie in Artificial Intelligence and Machine Learning. I love exploring how intelligent systems can solve real-world challenges. I’m currently enhancing my front-end and AI skills to merge creativity with innovation.</p>
+      <ul style="list-style:none; margin-top:10px;">
+        <li><b>Degree:</b> B.Tech in Computer Science and Engineering</li>
+        <li><b>Expected Graduation:</b> 2026</li>
+        <li><b>Project:</b> Early Explorers — AI & Python based project</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>My Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card">HTML5</div>
+      <div class="skill-card">CSS3</div>
+      <div class="skill-card">JavaScript</div>
+      <div class="skill-card">Responsive Design</div>
+      <div class="skill-card">Python</div>
+      <div class="skill-card">Machine Learning</div>
+      <div class="skill-card">Git & GitHub</div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>My Projects</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <h3>Portfolio Website</h3>
+        <p>A responsive personal portfolio website built with HTML, CSS, and JavaScript.</p>
+      </div>
+      <div class="project-card">
+        <h3>To-Do List App</h3>
+        <p>A browser-based task manager using JavaScript and LocalStorage.</p>
+      </div>
+      <div class="project-card">
+        <h3>Product Listing Page</h3>
+        <p>Dynamic product list with filters and sorting using JavaScript.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2>Contact Me</h2>
+      <p style="text-align:center;">Feel free to get in touch with me for collaborations or opportunities.</p>
+      <p><b>Email:</b> <a href="mailto:deepikakanuri36@gmail.com">deepikakanuri36@gmail.com</a></p>
+      <p><b>Phone:</b> 6304607569</p>
+      <p><b>LinkedIn:</b> <a href="https://linkedin.com/in/deepika-kanuri-1b9510376" target="_blank">View Profile</a></p>
+
+      <form onsubmit="return false;">
+        <label>Name:</label>
+        <input type="text" required />
+        <label>Email:</label>
+        <input type="email" required />
+        <label>Message:</label>
+        <textarea rows="5" required></textarea>
+        <button onclick="alert('Thank you for reaching out! (Demo only)')">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© <span id="year"></span> Deepika Kanuri | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // Auto year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Section fade-in on scroll
+    const sections = document.querySelectorAll("section");
+    const reveal = () => {
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top < window.innerHeight - 100) sec.classList.add("visible");
+      });
+    };
+    window.addEventListener("scroll", reveal);
+    reveal();
+  </script>
+</body>
+</html>
